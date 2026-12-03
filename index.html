@@ -87,7 +87,6 @@ h1{font:800 30px/1.15 Georgia,"Times New Roman",serif;margin:6px 0 4px}
   <h2>Check your summary</h2>
   <div class="sum" id="sum"></div>
   <button class="wa" onclick="share()"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.8-2.7-1.1-4.4-3.9-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Confirm &amp; share on WhatsApp</button>
-  <a class="wt" id="wt" target="_blank" rel="noopener">Send as text instead</a>
   <button class="edit" onclick="edit()">Change something</button>
  </div>
 </div>
@@ -114,7 +113,7 @@ function pick(){var v=document.getElementById("who").value,w=document.getElement
 function nm(){var v=document.getElementById("who").value;return v=="__g"?document.getElementById("gn").value.trim()+(document.getElementById("gn").value.trim()?" (Guest)":""):v}
 function send(){var who=nm(),w=document.getElementById("nmw");if(!who){w.classList.add("e");w.scrollIntoView({behavior:"smooth",block:"center"});return}
  var h="<div><b>"+who.replace(/</g,"")+"</b><span></span></div>";for(var k in S){var s=S[k];if(!(s.t||s.q))continue;h+="<div><span>"+s.n+(s.pc?" × "+s.q:"")+"</span><span>"+(s.paid&&s.amt?"I paid ₹"+s.amt:"✓")+"</span></div>"}
- document.getElementById("sum").innerHTML=h;R=rows(who);document.getElementById("wt").href="https://wa.me/?text="+encodeURIComponent(txt(who));["list","addf","nmw"].forEach(function(x){document.getElementById(x).style.display="none"});
+ document.getElementById("sum").innerHTML=h;R=rows(who);["list","addf","nmw"].forEach(function(x){document.getElementById(x).style.display="none"});
  document.querySelector(".note").style.display="none";document.getElementById("done").style.display="block";document.getElementById("bar").style.display="none";scrollTo(0,0)}
 function edit(){["list","nmw"].forEach(function(x){document.getElementById(x).style.display=""});document.getElementById("addf").style.display="flex";document.querySelector(".note").style.display="";document.getElementById("done").style.display="none";document.getElementById("bar").style.display=""}
 
@@ -136,8 +135,8 @@ function card(){var W=1080,P=72,LH=78,n=R.length,p=paidTot(),H=470+n*LH+(p?LH+20
  if(p){y+=LH+20;x.textAlign="left";x.fillStyle="#1d1d1f";x.font="800 40px Segoe UI,Roboto,Arial,sans-serif";x.fillText("Total I paid",P,y-24);x.textAlign="right";x.fillText("₹"+p,W-P,y-24)}
  x.textAlign="center";x.fillStyle="#6b665e";x.font="30px Segoe UI,Roboto,Arial,sans-serif";x.fillText("Confirmed on "+new Date().toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}),W/2,H-48);
  return c}
-function share(){var c=card(),who=R.who,t=txt(who);c.toBlob(function(b){var f=new File([b],"Poonam-"+who.replace(/\W+/g,"-")+".png",{type:"image/png"});
- if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:t}).catch(function(){})}
- else{var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=f.name;a.click();setTimeout(function(){location.href="https://wa.me/?text="+encodeURIComponent(t)},600)}},"image/png")}
+function share(){var c=card(),who=R.who;c.toBlob(function(b){var f=new File([b],"Poonam-"+who.replace(/\W+/g,"-")+".png",{type:"image/png"});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){})}
+ else{var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=f.name;a.click();setTimeout(function(){location.href="https://wa.me/"},600)}},"image/png")}
 </script>
 </body></html>
