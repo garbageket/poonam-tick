@@ -120,7 +120,8 @@ function edit(){["list","nmw"].forEach(function(x){document.getElementById(x).st
 var R=[];
 function rows(who){var a=[];for(var k in S){var s=S[k];if(!(s.t||s.q))continue;a.push([s.n+(s.pc?" × "+s.q:""),s.paid&&s.amt?"I paid ₹"+s.amt:"✓"])}a.who=who;return a}
 function paidTot(){var t=0;for(var k in S){var s=S[k];if((s.t||s.q)&&s.paid&&s.amt)t+=+s.amt}return t}
-var PDF=null;
+var PDF=null,DONE=["Bhavesh","Kiran","Paresh"];/* sample only: who already submitted */
+function pending(me){var a=[];[].forEach.call(document.querySelectorAll("#who option"),function(o){var v=o.value;if(v&&v!="__g"&&v!=me&&DONE.indexOf(v)<0)a.push(v)});return a}
 function lat(s){return s.replace(/₹/g,"Rs ").replace(/[–—]/g,"-").replace(/[^\x20-\x7e\xa0-\xff]/g,"").replace(/[\\()]/g,"\\$&")}
 function by(s){var u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i)&255;return u}
 function mk(){PDF=null;var p=paidTot(),n=R.length,W=300,H=112+20*n+(p?24:0),c="",K="0.11 0.11 0.12 rg ",G="0.42 0.4 0.37 rg ",Au="0.784 0.588 0.184 ";
@@ -145,7 +146,7 @@ function mk(){PDF=null;var p=paidTot(),n=R.length,W=300,H=112+20*n+(p?24:0),c=""
   PDF=new Blob(parts,{type:"application/pdf"});document.getElementById("fz").textContent="PDF · "+(PDF.size/1024).toFixed(1)+" KB"}
  if(window.CompressionStream)new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream("deflate"))).arrayBuffer().then(function(a){fin(new Uint8Array(a),1)},function(){fin(raw,0)});else fin(raw,0)}
 function share(){if(!PDF)return;var f=new File([PDF],"Poonam-"+R.who.replace(/\W+/g,"-")+".pdf",{type:"application/pdf"});
- var c=R.length,pt=paidTot(),m="✅ "+R.who+" submitted ticks for December Poonam ("+c+" item"+(c==1?"":"s")+(pt?", paid ₹"+pt:"")+").\n\nPending? Please tick yours in 30 seconds 👇\nhttps://garbageket.github.io/poonam-tick/";
+ var c=R.length,pt=paidTot(),pe=pending(R.who),m="✅ "+R.who+" submitted ticks for December Poonam ("+c+" item"+(c==1?"":"s")+(pt?", paid ₹"+pt:"")+").\n\n"+(pe.length?"⏳ Pending ("+pe.length+"): "+pe.join(", ")+"\n\nPlease tick yours in 30 seconds 👇\n":"🎉 Everyone has submitted.\n")+"https://garbageket.github.io/poonam-tick/";
  if(navigator.canShare&&navigator.canShare({files:[f],text:m})){navigator.share({files:[f],text:m}).catch(function(){})}
  else if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){})}
  else{var a=document.createElement("a");a.href=URL.createObjectURL(PDF);a.download=f.name;a.click();setTimeout(function(){location.href="https://wa.me/?text="+encodeURIComponent(m)},600)}}
