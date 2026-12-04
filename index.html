@@ -8,7 +8,7 @@
 <meta property="og:site_name" content="Poonam Kharcho">
 <meta property="og:title" content="Dec Poonam · Tick what you had">
 <meta property="og:description" content="Wed 23 Dec · Vadtal. Tick items, add missing ones, tap I paid. Takes 30 seconds.">
-<meta property="og:image" content="https://garbageket.github.io/poonam-tick/og.png">
+<meta property="og:image" content="https://garbageket.github.io/poonam-tick/og2.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://garbageket.github.io/poonam-tick/">
 <meta name="twitter:card" content="summary_large_image">
@@ -123,14 +123,12 @@ function paidTot(){var t=0;for(var k in S){var s=S[k];if((s.t||s.q)&&s.paid&&s.a
 var PDF=null;
 function lat(s){return s.replace(/₹/g,"Rs ").replace(/[–—]/g,"-").replace(/[^\x20-\x7e\xa0-\xff]/g,"").replace(/[\\()]/g,"\\$&")}
 function by(s){var u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i)&255;return u}
-function mk(){PDF=null;var p=paidTot(),n=R.length,W=300,H=146+20*n+(p?24:0),c="",K="0.11 0.11 0.12 rg ",G="0.42 0.4 0.37 rg ",Au="0.784 0.588 0.184 ";
+function mk(){PDF=null;var p=paidTot(),n=R.length,W=300,H=112+20*n+(p?24:0),c="",K="0.11 0.11 0.12 rg ",G="0.42 0.4 0.37 rg ",Au="0.784 0.588 0.184 ";
  function t(f,s,x,y,str,col){c+="BT "+col+"/F"+f+" "+s+" Tf "+x+" "+(H-y)+" Td ("+lat(str)+") Tj ET\n"}
  function ln(y,w,col,d){c+=col+"RG "+w+" w "+(d?"[2 2] 0 d ":"")+"20 "+(H-y)+" m 280 "+(H-y)+" l S"+(d?" [] 0 d":"")+"\n"}
  c+=Au+"rg 0 "+(H-5)+" "+W+" 5 re f\n";
- t(2,7.5,20,24,"POONAM KHARCHO · SUMMARY",G);t(3,20,20,48,"December Poonam",K);t(1,10,20,64,"Wed, 23 Dec 2026 · Vadtal","0.25 0.23 0.21 rg ");
- c+="0.98 0.973 0.953 rg 20 "+(H-100)+" 260 24 re f "+Au+"rg 20 "+(H-100)+" 2.5 24 re f\n";
- t(2,12,30,92.5,R.who.slice(0,38),K);ln(114,0.8,"0.11 0.11 0.12 ");
- var y=114;R.forEach(function(r){y+=20;t(1,11,20,y-6,r[0].slice(0,32),K);
+ t(2,7.5,20,24,"POONAM KHARCHO · SUMMARY",G);t(3,22,20,50,R.who.slice(0,30),K);t(1,10,20,66,"December Poonam · Wed, 23 Dec 2026 · Vadtal","0.25 0.23 0.21 rg ");ln(80,0.8,"0.11 0.11 0.12 ");
+ var y=80;R.forEach(function(r){y+=20;t(1,11,20,y-6,r[0].slice(0,32),K);
   if(r[1]=="✓"){var by_=H-y+6;c+="0.122 0.478 0.247 RG 1.6 w 1 J 1 j 201 "+(by_+4)+" m 204.5 "+(by_+0.5)+" l 211 "+(by_+8)+" l S\n"}
   else t(2,10.5,200,y-6,r[1].replace("I paid ","Paid "),"0.54 0.416 0.122 rg ");
   ln(y,0.5,"0.85 0.83 0.78 ",1)});
