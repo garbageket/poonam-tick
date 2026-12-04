@@ -145,7 +145,9 @@ function mk(){PDF=null;var p=paidTot(),n=R.length,W=300,H=112+20*n+(p?24:0),c=""
   PDF=new Blob(parts,{type:"application/pdf"});document.getElementById("fz").textContent="PDF · "+(PDF.size/1024).toFixed(1)+" KB"}
  if(window.CompressionStream)new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream("deflate"))).arrayBuffer().then(function(a){fin(new Uint8Array(a),1)},function(){fin(raw,0)});else fin(raw,0)}
 function share(){if(!PDF)return;var f=new File([PDF],"Poonam-"+R.who.replace(/\W+/g,"-")+".pdf",{type:"application/pdf"});
- if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){})}
- else{var a=document.createElement("a");a.href=URL.createObjectURL(PDF);a.download=f.name;a.click();setTimeout(function(){location.href="https://wa.me/"},600)}}
+ var c=R.length,pt=paidTot(),m="✅ "+R.who+" submitted ticks for December Poonam ("+c+" item"+(c==1?"":"s")+(pt?", paid ₹"+pt:"")+").\n\nPending? Please tick yours in 30 seconds 👇\nhttps://garbageket.github.io/poonam-tick/";
+ if(navigator.canShare&&navigator.canShare({files:[f],text:m})){navigator.share({files:[f],text:m}).catch(function(){})}
+ else if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){})}
+ else{var a=document.createElement("a");a.href=URL.createObjectURL(PDF);a.download=f.name;a.click();setTimeout(function(){location.href="https://wa.me/?text="+encodeURIComponent(m)},600)}}
 </script>
 </body></html>
